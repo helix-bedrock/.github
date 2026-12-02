@@ -19,7 +19,7 @@ Helix aims to be the first, and to run any kind of server.
 Every mechanic is BDS's by default and can be replaced. Every feature is a module on the same API
 plugins use, and even the engine's fundamentals can be replaced.
 
-> **Status: building** (as of 2026-11-12). Live progress, by feature: [helixbedrock.com/progress](https://helixbedrock.com/progress/).
+> **Status: building** (as of 2026-12-02). Live progress, by feature: [helixbedrock.com/progress](https://helixbedrock.com/progress/).
 > Follow along in [Discussions](https://github.com/orgs/helix-bedrock/discussions) or chat with us on [Discord](https://discord.gg/Fbmc69Gqr7).
 
 Helix is **in early development and not ready for real servers yet**. The road to a stable release:
@@ -29,28 +29,34 @@ Helix is **in early development and not ready for real servers yet**. The road t
 3. ⬜ Plugin API and custom content (2027 to 2028).
 4. ⬜ Testing on real servers, then a stable release (around 2028).
 
+Our **main focus right now** is adding every entity in the game and a fully working entity AI
+system, checked against BDS one mob at a time.
+
 ### What works
 
-- Joining (NetherNet, Xbox Live login, encryption, resource packs), BDS worlds in BDS's own format,
-  vanilla terrain, the Nether and the End, light, weather, and regions ticking on many cores.
+- Joining (NetherNet, Xbox Live login, encryption, resource packs), vanilla terrain, the Nether and
+  the End, light, weather, and regions ticking on many cores.
+- Worlds in Helix's own format; BDS worlds are converted on start and exported back.
 - Players: movement, health, hunger, combat, shields, totems, elytra, portals, beds.
 - Inventory and every common container and work block: chests, furnaces, hoppers, crafting,
   smithing, enchanting, anvils.
 - Redstone, pistons, observers, TNT, rails and minecarts.
 - Farming and plants, falling blocks, fire, fishing, bundles, fireworks, goat horns.
-- Mobs spawn, fight back, wear equipment and drop loot.
+- Mobs spawn (with the `mob-spawning` setting on), fight back, wear equipment and drop loot.
 
 ### Built, being tested in game
 
-- Potions, status effects, brewing, crossbows, tridents, the mace, wind charges.
-- Breeding, leads, mob spawners, spawn eggs, name tags, mobs saved with the world.
-- Armour stands, candles, cakes, campfires, barrels, stonecutters.
+- Potions, tipped arrows, status effects, brewing, crossbows, tridents, the mace, spears, wind charges.
+- Breeding, taming, riding, leads, mob spawners, spawn eggs, name tags, mobs saved with the world.
+- Villages, villagers, trading and curing zombie villagers; structure mobs and structure loot.
+- Bees and beehives, parrots, camels, golem building.
+- Armour stands, candles, cakes, campfires, barrels, stonecutters, maps, beacons, cauldrons, sculk
+  sensors.
 
 ### Still to build
 
-- Villages, villagers and trading; raids; the Ender Dragon and the Wither; structure loot; maps,
-  beacons, conduits; most vanilla commands, forms and UI.
-- Every mob behaviour checked one-to-one against BDS, and load testing at 400 players.
+- Raids and patrols; the Ender Dragon and the Wither; conduits; most vanilla commands, forms and UI.
+- Load testing at 400 players.
 - The plugin API.
 - These lists only cover what we know about: there are surely mechanics we have not found yet that still need to be added.
 
@@ -64,7 +70,7 @@ We are **actively looking for contributors**. If you know Go or Minecraft's mech
 | [helix](https://github.com/helix-bedrock/helix) | The server engine |
 | [protocol](https://github.com/helix-bedrock/protocol) | Packets, NBT, login and connections |
 | [raknet](https://github.com/helix-bedrock/raknet), [nethernet](https://github.com/helix-bedrock/nethernet) | The two network transports, with full low-level access |
-| [world](https://github.com/helix-bedrock/world) | Worlds read and written byte for byte as BDS does |
+| [world](https://github.com/helix-bedrock/world) | Helix's own world format, and BDS worlds read and written |
 | [worldgen](https://github.com/helix-bedrock/worldgen) | Vanilla world generation, one-to-one with BDS |
 | [entity](https://github.com/helix-bedrock/entity) | Mob AI and pathfinding, one-to-one with BDS |
 | [redstone](https://github.com/helix-bedrock/redstone) | Redstone circuits, one-to-one with BDS |
