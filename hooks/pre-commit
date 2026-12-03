@@ -1,0 +1,22 @@
+#!/bin/sh
+# Runs golangci-lint, as CI does, on the packages a commit touches and refuses the commit if it
+# finds anything. Whole packages, not only changed lines: an edit can leave code elsewhere in its
+# package unused. Set up once per repo, from inside it:
+#   git config core.hooksPath ../.github/hooks
+root=$(git rev-parse --show-toplevel) || exit 1
+cd "$root" || exit 1
+[ -f go.mod ] || exit 0
+dirs=$(git diff --cached --name-only --diff-filter=ACMRD -- '*.go' | while read -r f; do
+	d=$(dirname "$f")
+	ls "$d"/*.go >/dev/null 2>&1 && echo "./$d"
+done | sort -u)
+[ -n "$dirs" ] || exit 0
+command -v golangci-lint >/dev/null 2>&1 || {
+	echo "pre-commit: golangci-lint is not installed (see SETUP.md)" >&2
+	exit 1
+}
+# CI has no workspace file: it builds against the versions in go.mod.
+GOWORK=off
+export GOWORK
+# shellcheck disable=SC2086 # one argument per package
+golangci-lint run --allow-parallel-runners --max-issues-per-linter 0 --max-same-issues 0 $dirs

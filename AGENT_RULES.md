@@ -62,6 +62,10 @@ are fine).
 
 - Latest stable Go; `go.mod` one minor behind. `gofmt`, `go vet`,
   `golangci-lint` pass.
+- **Lint before every commit:** `golangci-lint` must report nothing for what you
+  changed. The hook in `hooks/pre-commit` checks only the packages a commit
+  touches, so it is quick; set it up once per repo with
+  `git config core.hooksPath ../.github/hooks`. Never skip it (`--no-verify`).
 - Wrap errors with context: `fmt.Errorf("nbt: read %q: %w", name, err)`.
 - **Never panic** (no `panic`, `log.Fatal`, `os.Exit` outside tests). Check
   bounds and nils, two-value assertions and map lookups. Recover at plugin
