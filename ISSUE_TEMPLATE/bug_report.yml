@@ -35,7 +35,7 @@ body:
     id: client
     attributes:
       label: Minecraft client version and platform
-      placeholder: 1.26.60, Windows
+      placeholder: 1.26.70, Windows
   - type: input
     id: os
     attributes:
