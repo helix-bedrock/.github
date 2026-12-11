@@ -77,6 +77,13 @@ are fine).
   assumptions; document where exported functions may be called; same results
   on 1 or many cores.
 - Comments say *why*. Exported identifiers get doc comments.
+- **Every name explains itself on hover.** Each type, struct field, func,
+  method and const, exported or not, gets a doc comment saying what it does
+  and what its values mean (units, ticks, defaults, who sets it), however
+  obvious the name looks: `Tick`, `SetTimer`, `Config`, a component's
+  `Boostable` field. A reader of a long-lived codebase must understand a name
+  from the editor's hover alone. When you touch a file, document the
+  undocumented names near your change too.
 
 ## Performance (Go's GC is not generational)
 
