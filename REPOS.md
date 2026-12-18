@@ -35,6 +35,7 @@ Only core maintainers create repos. Propose a new repo in a Discussion on
 | `redstone` | Library | Helix | Redstone circuits, one-to-one with BDS; the lead split it out of `helix` on 2026-11-03 |
 | `wasm-host` | Library | Helix | WASM plugin runtime |
 | `helix-cli` | Tool | Helix | Command-line tool |
+| `helix-manager` | Tool | Helix | Desktop app and `helix-agent` for running Helix servers locally or on a home server |
 | `helix-bench` | Tool | Helix | Load and performance testing: bot players, scenarios, tick/memory/CPU reports, branch vs `main` comparison |
 | `plugin-template` | Template | Helix | Starter for plugin authors |
 | `docs`, `website` | Docs | Helix | Documentation and homepage |
