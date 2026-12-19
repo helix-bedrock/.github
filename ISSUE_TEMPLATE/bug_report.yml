@@ -1,41 +1,69 @@
 name: Bug report
 description: Something is broken or behaves differently from vanilla Bedrock.
 labels: ["bug"]
+projects: ["helix-bedrock/4"]
 body:
   - type: textarea
     id: what
     attributes:
       label: What happened?
-      description: Include logs or screenshots if you have them.
+      description: What Helix did. Screenshots or a short video help a lot; drag them in here.
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
       label: What should happen?
-      description: For gameplay bugs, what does vanilla Bedrock (BDS) do?
+      description: For gameplay bugs, what does vanilla Bedrock (BDS) do? A screenshot of the same build on BDS is the best proof.
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
       label: Steps to reproduce
+      description: The build and what you did, block by block if it is redstone. Say if you do not know how it happened.
       placeholder: |
-        1. Start the server with ...
-        2. Join and ...
+        1. Place a rail on stone next to a gap
+        2. Push it with a piston
+        3. The rail stays floating
     validations:
       required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Redstone
+        - Mobs
+        - Players
+        - Items
+        - Blocks
+        - Worldgen
+        - Nether/End
+        - Commands
+        - Network
+        - Performance
+        - Other
+  - type: input
+    id: where
+    attributes:
+      label: Coordinates and dimension
+      placeholder: -12, 65, -8 in the overworld
+  - type: textarea
+    id: files
+    attributes:
+      label: Structure or world file
+      description: A .mcstructure or zipped world with the build, if you have one. Drag it in here.
   - type: input
     id: version
     attributes:
       label: Helix version or commit
-    validations:
-      required: true
+      description: Leave empty if you do not know.
   - type: input
     id: client
     attributes:
       label: Minecraft client version and platform
-      placeholder: 1.26.70, Windows
+      placeholder: 1.26.70, Android
   - type: input
     id: os
     attributes:
