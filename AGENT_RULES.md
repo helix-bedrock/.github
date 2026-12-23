@@ -58,6 +58,25 @@ are fine).
    the person exactly what to test ([`TESTING.md`](TESTING.md)); never tick
    that box for them.
 
+## No hard-coded values (strict)
+
+Applies to all code, old and new, in every repo. Fix what you touch; never add a new one.
+
+- **No raw strings, keys, IDs or numbers for things that have a name.** Blocks, items, entities,
+  biomes, sounds, states, components, NBT and storage keys, packet fields, events, permissions and
+  settings are typed values, or one named constant in the package that owns them.
+- **One source per value.** Search for an existing type, method, constant or helper before writing
+  one, and use it across repos. Two copies that disagree are a bug: find out which one is right.
+- **Values belong to their type.** Put them in structs with fields and methods: a player gives its own
+  position, eye position (per pose), box and reach. Callers never add a height or an offset themselves.
+- **Data and rules over cases.** Take values from the game data or work them out with the rule vanilla
+  uses. No special case for one mob, block, item, seed or test to make a difference disappear.
+- **What a server owner may want to change goes in the config**, with a clear name, a vanilla default,
+  a check of its limits and a comment that explains it. Vanilla rules are not settings.
+- **Fine as they are:** log and error texts, format strings, a plain 0 or 1 in arithmetic, expected
+  results in tests, generated files. No constant that says less than the value itself, no abstraction
+  for two short lines, and never merge things that follow different game rules.
+
 ## Go
 
 - Latest stable Go; `go.mod` one minor behind. `gofmt`, `go vet`,
