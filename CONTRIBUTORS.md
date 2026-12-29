@@ -10,7 +10,7 @@ also open a PR adding yourself for help that was not a code change.
 | Name | GitHub | What they helped with |
 |---|---|---|
 | THEBOSS9345 | [@THEBOSS9345](https://github.com/THEBOSS9345) | Project founder: vision, rules, organization setup |
-| Nytreon | [@Nytreon](https://github.com/Nytreon) | Testing and bug reports: finds where Helix differs from Bedrock (pistons, projectiles, the ender dragon, boats, mobs, world generation), and feature ideas such as playback |
+| Nytreon | [@Nytreon](https://github.com/Nytreon) | Finding and reporting bugs: most of the reports on where Helix differs from Bedrock, from pistons and projectiles to the ender dragon. Also ideas for improving the code and new features |
 
 Ported code from other projects is credited separately, in each repo's
 `CREDITS.md`.
