@@ -71,7 +71,8 @@ Every repo has:
 
 | File | Notes |
 |---|---|
-| `README.md` | What it is, status, install, minimal example |
+| `README.md` | Short, under about 150 words: what it is, install, one small example, links |
+| `docs/README.md` | Everything longer: packages, how it is checked, features, guides |
 | `LICENSE`, `ADDITIONAL-PERMISSIONS.md`, `NOTICE.md` | The Helix license, unchanged |
 | `AGENTS.md` + `CLAUDE.md` | Repo-specific agent rules; `CLAUDE.md` imports both the repo and org rules |
 | `CREDITS.md` | Every ported source (see [`PORTING.md`](PORTING.md)); "None yet" if empty |
